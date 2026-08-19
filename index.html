@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>APEX AGENCY — Web Development &amp; Creative Design Studio</title>
+<meta name="description" content="APEX AGENCY builds websites, brand identities and social media creative that convert — web development, maintenance, logo design, graphic design, thumbnails, banners, flyers, Instagram posts and YouTube thumbnails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-mark">
+  </div>
+  <div class="loader-brand">APEX<b>AGENCY</b></div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Noise overlay -->
+<div class="noise"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 60 52" width="26" height="22" fill="currentColor" style="color:var(--accent)"><path d="M30 2 L58 50 L44 50 L30 26 L16 50 L2 50 Z"/></svg>
+      <span>APEX<b>AGENCY</b></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22.5" y2="12"/><line x1="4.4" y1="4.4" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19.6" y2="19.6"/><line x1="4.4" y1="19.6" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19.6" y2="4.4"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+
+    <button class="menu-close" id="menuClose" aria-label="Close Menu">
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#work">Selected Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#reviews">Testimonials</a></li>
+            <li><a href="#contact">Start Project</a></li>
+        </ul>
+    </nav>
+
+    <div class="mobile-menu-footer">
+        <a href="mailto:apexagency88@gmail.com">apexagency88@gmail.com</a>
+        <a href="https://instagram.com/apexagency.pk">@apexagency.pk</a>
+    </div>
+
+</div>
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal-up">Digital Design &amp; Development Studio</p>
+      <h1 class="hero-title">
+        <span class="line reveal-word">We craft brands</span>
+        <span class="line">that <span class="word-swap" id="wordSwap"><span class="w active">convert.</span><span class="w">captivate.</span><span class="w">perform.</span><span class="w">last.</span></span></span>
+      </h1>
+      <p class="hero-sub reveal-up">From clean, fast websites to logos, thumbnails and social content — APEX AGENCY handles the design and development so your brand looks like it means business.</p>
+      <div class="hero-actions reveal-up">
+        <a href="email.html" class="btn btn-primary magnetic"><span>Start a Project</span></a>
+        <a href="#work" class="btn btn-ghost magnetic"><span>See Our Work</span></a>
+      </div>
+    </div>
+
+    <div class="hero-stats reveal-up">
+      <div class="stat">
+        <span class="stat-num" data-count="7" data-suffix="+">0</span>
+        <span class="stat-label">Clients Served</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="98" data-suffix="%">0</span>
+        <span class="stat-label">Client Satisfaction</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="20" data-suffix="+">0</span>
+        <span class="stat-label">Projects Delivered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="24" data-suffix="/7">0</span>
+        <span class="stat-label">Support Availability</span>
+      </div>
+    </div>
+
+    <div class="trust-strip reveal-up">
+      <span>Trusted by</span>
+      <div class="trust-tags">
+        <span>Retail &amp; Fashion</span>
+        <span>Food &amp; Beverage</span>
+        <span>Content Creators</span>
+        <span>E-Commerce</span>
+        <span>Local Services</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Web Development</span><span>·</span><span>Website Maintenance</span><span>·</span><span>Logo Design</span><span>·</span><span>Graphic Design</span><span>·</span><span>Thumbnail Design</span><span>·</span><span>Banner Design</span><span>·</span><span>Flyer Design</span><span>·</span><span>Instagram Posts</span><span>·</span><span>YouTube Thumbnails</span><span>·</span>
+      <span>Web Development</span><span>·</span><span>Website Maintenance</span><span>·</span><span>Logo Design</span><span>·</span><span>Graphic Design</span><span>·</span><span>Thumbnail Design</span><span>·</span><span>Banner Design</span><span>·</span><span>Flyer Design</span><span>·</span><span>Instagram Posts</span><span>·</span><span>YouTube Thumbnails</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-head">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="reveal-up">One studio, every piece of your brand's visual world</h2>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+        <h3>Web Development</h3>
+        <p>Custom, fast-loading websites built from scratch — landing pages, e-commerce stores and full business sites.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h3>Website Maintenance</h3>
+        <p>Ongoing updates, fixes, speed and security checks so your site keeps running smoothly after launch.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 1 1 4 4"/></svg></div>
+        <h3>Logo Design</h3>
+        <p>Distinctive marks and full identity systems that hold up everywhere — from app icons to storefronts.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></div>
+        <h3>Graphic Design</h3>
+        <p>Posters, packaging, brand collateral and print-ready artwork designed to match your brand guidelines.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/><path d="M10 10l4 2-4 2z" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Thumbnail Design</h3>
+        <p>High-CTR thumbnails built to stop the scroll and get the click, on YouTube and every major platform.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 12h4M13 12h5"/></svg></div>
+        <h3>Banner Design</h3>
+        <p>Web banners and ad creatives sized and styled for every placement, from hero sliders to display ads.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Flyer Design</h3>
+        <p>Print and digital flyers for launches, promotions and events, designed to be read at a glance.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Instagram Posts</h3>
+        <p>On-brand feed posts, carousels and story templates that keep your Instagram looking consistent.</p>
+      </article>
+      <article class="service-card reveal-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></div>
+        <h3>YouTube Thumbnails</h3>
+        <p>Bold, branded thumbnails matched to your channel's style so every upload looks like part of one series.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="section-head">
+      <p class="eyebrow">How We Work</p>
+      <h2 class="reveal-up">A tight, four-step path to launch.</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal-up">
+        <span class="process-num">01</span>
+        <div class="process-body">
+          <h3>Discover</h3>
+          <p>We audit your market, users, and goals to define what success actually looks like.</p>
+        </div>
+      </div>
+      <div class="process-item reveal-up">
+        <span class="process-num">02</span>
+        <div class="process-body">
+          <h3>Design</h3>
+          <p>Wireframes to high-fidelity systems — reviewed together at every stage, not just at the end.</p>
+        </div>
+      </div>
+      <div class="process-item reveal-up">
+        <span class="process-num">03</span>
+        <div class="process-body">
+          <h3>Develop</h3>
+          <p>Clean, performant code built for the way your team will maintain it after we leave.</p>
+        </div>
+      </div>
+      <div class="process-item reveal-up">
+        <span class="process-num">04</span>
+        <div class="process-body">
+          <h3>Launch</h3>
+          <p>QA, analytics, and a handoff kit — plus 30 days of support after you go live.</p>
+        </div>
+      </div>
+      <div class="process-line">
+        <div class="process-line-fill" id="processFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK SLIDER -->
+<section class="work" id="work">
+  <div class="section-head">
+    <p class="eyebrow">Selected Work</p>
+    <h2 class="reveal-up">A few pieces we're proud of</h2>
+  </div>
+ 
+  <div class="work-marquee">
+    <div class="work-track" id="workTrack"></div>
+  </div>
+</section>
+
+  <!-- REVIEWS — dual marquee rows -->
+<section class="reviews" id="reviews">
+
+    <div class="section-head">
+        <p class="eyebrow">Client Reviews</p>
+        <h2 class="reveal-up">Trusted by Happy Clients</h2>
+    </div>
+
+    <div class="reviews-marquee" id="reviewRow"></div>
+
+</section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="faq-grid">
+      <div class="faq-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="reveal-up">Common questions.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>How long does a typical project take?</span>
+            <i class="faq-icon"></i>
+          </button>
+          <div class="faq-a">
+            <p>Most marketing sites take 4–6 weeks. Larger product builds run 8–14 weeks depending on scope. You'll get a fixed timeline before we start.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>What does the engagement cost?</span>
+            <i class="faq-icon"></i>
+          </button>
+          <div class="faq-a">
+            <p>Website projects start at PKR 6,000 and scale with scope. We quote a fixed price after discovery, so there are no surprise invoices.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Do you work with early-stage startups?</span>
+            <i class="faq-icon"></i>
+          </button>
+          <div class="faq-a">
+            <p>Yes — around a third of our roster is pre-seed to Series A. We scope engagements to match runway.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>What happens after launch?</span>
+            <i class="faq-icon"></i>
+          </button>
+          <div class="faq-a">
+            <p>Every project ships with 30 days of complimentary support. Ongoing maintenance plans are available after that.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section class="cta" id="contact">
+    <h2 class="reveal-up">Let's build something your brand deserves</h2>
+    <p class="reveal-up">Tell us what you need — a website, a logo, or content for your next campaign. We'll get back to you within a day.</p>
+    <div class="cta-actions reveal-up">
+      <a href="email.html" class="btn btn-primary magnetic"><span>Start a Project</span></a>
+      <a href="https://instagram.com/apexagency.pk" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><span>@apexagency.pk</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 60 52" width="24" height="20"><path d="M30 2 L58 50 L44 50 L30 26 L16 50 L2 50 Z" fill="currentColor"/></svg>
+      <span>APEX<b>AGENCY</b></span>
+    </a>
+    <ul class="footer-nav">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-contact">
+      <a href="mailto:apexagency88@gmail.com">apexagency88@gmail.com</a>
+      <a href="https://instagram.com/apexagency.pk" target="_blank" rel="noopener">@apexagency.pk</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> APEX AGENCY. All rights reserved.</span>
+    <span>Designed &amp; built by APEX AGENCY</span>
+  </div>
+</footer>
+
+<a href="email.html" class="mobile-cta">Start a Project →</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

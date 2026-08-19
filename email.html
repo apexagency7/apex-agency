@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Start a Project — APEX AGENCY</title>
+<meta name="description" content="Tell us about your project and we'll get back to you within 24 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f6f8;
+  --surface-2: #eeeef1;
+  --text: #0d0d0f;
+  --text-soft: #5a5a60;
+  --border: rgba(13,13,15,.1);
+  --accent: grey;
+  --accent-2: #8f5cff;
+  --accent-soft: rgba(124,58,237,.1);
+  --on-accent: #ffffff;
+  --success: #16a34a;
+  --error: #dc2626;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 16px;
+  --ease: cubic-bezier(.16,.84,.44,1);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0c;
+  --surface: #131316;
+  --surface-2: #1b1b1f;
+  --text: #f5f5f7;
+  --text-soft: #9a9aa2;
+  --border: rgba(255,255,255,.1);
+  --accent: #9b6bff;
+  --accent-2: #b18bff;
+  --accent-soft: rgba(155,107,255,.16);
+  --on-accent: #0a0a0c;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background .4s var(--ease), color .4s var(--ease);
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* ── NOISE ── */
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .025;
+  z-index: 1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px clamp(16px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.logo b { color: var(--accent); }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-link {
+  font-size: .88rem;
+  color: var(--text-soft);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .25s var(--ease);
+}
+
+.back-link:hover { color: var(--accent); }
+.back-link svg { transition: transform .25s var(--ease); }
+.back-link:hover svg { transform: translateX(-3px); }
+
+.theme-toggle {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: border-color .25s, transform .3s var(--ease);
+}
+
+.theme-toggle:hover { border-color: var(--accent); transform: rotate(20deg); }
+
+.icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: block; }
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 48px) 80px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+/* ── LEFT PANEL ── */
+.info-panel {
+  position: sticky;
+  top: 90px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.info-panel h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 20px;
+}
+
+.info-panel h1 span { color: var(--accent); }
+
+.info-panel > p {
+  color: var(--text-soft);
+  line-height: 1.65;
+  font-size: .95rem;
+  max-width: 380px;
+  margin-bottom: 36px;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-item-text { display: flex; flex-direction: column; gap: 2px; }
+.contact-item-label { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); }
+.contact-item-value { font-size: .9rem; font-weight: 500; }
+
+.promise-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.promise-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.promise-box strong { font-size: .9rem; font-weight: 600; display: block; margin-bottom: 4px; }
+.promise-box p { font-size: .82rem; color: var(--text-soft); line-height: 1.5; }
+
+/* ── FORM ── */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.form-section-title {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: var(--text);
+}
+
+label .req {
+  color: var(--accent);
+  margin-left: 2px;
+}
+
+label .opt {
+  font-weight: 400;
+  color: var(--text-soft);
+  font-size: .75rem;
+  margin-left: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: .92rem;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="tel"]::placeholder,
+textarea::placeholder { color: var(--text-soft); opacity: .7; }
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+input.error,
+select.error,
+textarea.error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(220,38,38,.1);
+}
+
+.field-error {
+  font-size: .75rem;
+  color: var(--error);
+  margin-top: 5px;
+  display: none;
+}
+
+.field-error.show { display: block; }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%235a5a60' d='M7 7l3-3 3 3zM7 13l3 3 3-3z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.char-count {
+  text-align: right;
+  font-size: .72rem;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+/* Budget pills */
+.budget-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.budget-pill {
+  position: relative;
+}
+
+.budget-pill input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+
+.budget-pill label {
+  display: block;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all .2s var(--ease);
+  margin: 0;
+}
+
+.budget-pill input[type="radio"]:checked + label {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.budget-pill label:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Checkbox */
+.checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkbox-item input[type="checkbox"] {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all .2s var(--ease);
+  position: relative;
+}
+
+.checkbox-item input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox-item input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px; top: 1px;
+  width: 5px; height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.checkbox-item span { font-size: .88rem; color: var(--text); line-height: 1.4; }
+
+/* Form divider */
+.form-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* Submit button */
+.btn-submit {
+  width: 100%;
+  padding: 16px 28px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform .3s var(--ease), opacity .3s var(--ease), box-shadow .3s var(--ease);
+  margin-top: 8px;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(124,58,237,.5);
+}
+
+.btn-submit:active { transform: translateY(0); }
+
+.btn-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-submit .spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
+
+.btn-submit.loading .spinner { display: block; }
+.btn-submit.loading .btn-text { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-disclaimer {
+  text-align: center;
+  font-size: .75rem;
+  color: var(--text-soft);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* Send error banner (EmailJS failure) */
+.send-error {
+  display: none;
+  background: rgba(220,38,38,.08);
+  border: 1px solid rgba(220,38,38,.3);
+  color: var(--error);
+  font-size: .82rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.send-error.show { display: block; }
+
+/* ── SHAKE ANIMATION (empty/invalid required fields on submit) ── */
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-5px); }
+  40%, 60% { transform: translateX(5px); }
+}
+
+.form-card.shake { animation: shake .5s cubic-bezier(.36,.07,.19,.97) both; }
+
+input.error, select.error, textarea.error { animation: shake .4s cubic-bezier(.36,.07,.19,.97) both; }
+
+/* ── SUCCESS STATE ── */
+.success-state {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.success-state.show { display: flex; }
+
+.success-check {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(22,163,74,.12);
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.success-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.success-state p {
+  color: var(--text-soft);
+  font-size: .9rem;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 24px clamp(16px, 4vw, 48px) 32px;
+  font-size: .76rem;
+  color: var(--text-soft);
+  border-top: 1px solid var(--border);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 32px clamp(16px, 4vw, 32px) 64px;
+  }
+
+  .info-panel { position: static; }
+  .info-panel > p { max-width: 100%; }
+
+  .form-row-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .info-panel h1 { font-size: 1.8rem; }
+  .form-card { padding: 22px 18px; }
+}
+
+/* ── ANIMATE IN ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fade-up .6s var(--ease) both; }
+.fade-in-2 { animation: fade-up .6s .1s var(--ease) both; }
+.fade-in-3 { animation: fade-up .6s .2s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<div class="noise"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 60 52" width="26" height="22" fill="currentColor" style="color:var(--accent)"><path d="M30 2 L58 50 L44 50 L30 26 L16 50 L2 50 Z"/></svg>
+      <span>APEX<b>AGENCY</b></span>
+    </a>
+    <div class="header-right">
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to site
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22.5" y2="12"/><line x1="4.4" y1="4.4" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19.6" y2="19.6"/><line x1="4.4" y1="19.6" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19.6" y2="4.4"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- LEFT: INFO PANEL -->
+  <aside class="info-panel fade-in">
+    <p class="eyebrow">Get in touch</p>
+    <h1>Let's build something <span>great</span> together.</h1>
+    <p>Tell us about your project and we'll put together a tailored proposal. No obligation, no spam — just a conversation about what you need.</p>
+
+    <div class="contact-list">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Email</span>
+          <a href="https://instagram.com/apexagency.pk" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><span>@apexagency.pk</span></a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Instagram</span>
+          <a href="https://instagram.com/apexagency.pk" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><span>@apexagency.pk</span></a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Response time</span>
+          <span class="contact-item-value">Within 24 hours</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="promise-box">
+      <div class="promise-icon">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <strong>Fixed price, no surprises</strong>
+        <p>We quote a flat rate after our discovery call. You'll always know what you're paying before a single pixel is made.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT: FORM -->
+  <section class="fade-in-2">
+    <div class="form-card" id="formCard">
+
+      <!-- Success State -->
+      <div class="success-state" id="successState">
+        <div class="success-check">✓</div>
+        <h3>Message sent!</h3>
+        <p>Thanks for reaching out. We'll review your project brief and get back to you within 24 hours.</p>
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:12px 24px;background:var(--accent);color:var(--on-accent);border-radius:100px;font-weight:600;font-size:.88rem;">
+          Back to site
+        </a>
+      </div>
+
+      <form id="contactForm" novalidate>
+
+        <!-- Personal info -->
+        <p class="form-section-title">Your details</p>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="firstName">First name <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" placeholder="Ahmed" autocomplete="given-name">
+            <p class="field-error" id="firstNameErr">Please enter your first name.</p>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last name <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" placeholder="Raza" autocomplete="family-name">
+            <p class="field-error" id="lastNameErr">Please enter your last name.</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          <p class="field-error" id="emailErr">Please enter a valid email address.</p>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp </label>
+            <input type="tel" id="phone" name="phone" placeholder="+92 300 000 0000" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="instagram">Instagram handle </label>
+            <input type="text" id="instagram" name="instagram" placeholder="@yourhandle">
+          </div>
+        </div>
+
+        <hr class="form-divider">
+
+        <!-- Project info -->
+        <p class="form-section-title">Project details</p>
+
+        <div class="form-group">
+          <label for="businessName">Business / brand name <span class="req">*</span></label>
+          <input type="text" id="businessName" name="businessName" placeholder="Your Brand Co.">
+          <p class="field-error" id="businessNameErr">Please enter your business name.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Service needed <span class="req">*</span></label>
+          <select id="service" name="service">
+            <option value="" disabled selected>Select a service…</option>
+            <option>Web Development</option>
+            <option>Website Maintenance</option>
+            <option>Logo Design</option>
+            <option>Graphic Design</option>
+            <option>Thumbnail Design</option>
+            <option>Banner Design</option>
+            <option>Flyer Design</option>
+            <option>Instagram Posts</option>
+            <option>YouTube Thumbnails</option>
+            <option>Full Brand Package</option>
+            <option>Other / Multiple</option>
+          </select>
+          <p class="field-error" id="serviceErr">Please select a service.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Estimated budget <span class="opt">(PKR)</span></label>
+          <div class="budget-group">
+            <div class="budget-pill">
+              <input type="radio" name="budget" id="b1" value="Under 10k">
+              <label for="b1">Under 10k</label>
+            </div>
+            <div class="budget-pill">
+              <input type="radio" name="budget" id="b2" value="10k – 30k">
+              <label for="b2">10k – 30k</label>
+            </div>
+            <div class="budget-pill">
+              <input type="radio" name="budget" id="b3" value="30k – 70k">
+              <label for="b3">30k – 70k</label>
+            </div>
+            <div class="budget-pill">
+              <input type="radio" name="budget" id="b4" value="70k+">
+              <label for="b4">70k+</label>
+            </div>
+            <div class="budget-pill">
+              <input type="radio" name="budget" id="b5" value="Let's discuss">
+              <label for="b5">Let's discuss</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:16px">
+          <label for="timeline">Ideal timeline <span class="opt">(optional)</span></label>
+          <select id="timeline" name="timeline">
+            <option value="" selected>No preference</option>
+            <option>ASAP (rush)</option>
+            <option>Within 2 weeks</option>
+            <option>Within 1 month</option>
+            <option>1 – 3 months</option>
+            <option>Flexible</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Tell us about your project <span class="req">*</span></label>
+          <textarea id="message" name="message" rows="4" placeholder="What are you building? Who is the target audience? Any references or inspirations?" maxlength="1000"></textarea>
+          <p class="char-count"><span id="charCount">0</span> / 1000</p>
+          <p class="field-error" id="messageErr">Please describe your project (at least 20 characters).</p>
+        </div>
+
+        <hr class="form-divider">
+
+        <!-- How did you hear -->
+        <div class="form-group">
+          <label for="source">How did you find us? <span class="opt">(optional)</span></label>
+          <select id="source" name="source">
+            <option value="" selected>Select…</option>
+            <option>Instagram</option>
+            <option>Google search</option>
+            <option>Referral from a friend</option>
+            <option>Previous client</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="btn-text">Send Project Brief →</span>
+          <span class="spinner"></span>
+        </button>
+
+        <p class="send-error" id="sendError">Something went wrong sending your message. Please try again, or email us directly at apexagency88@gmail.com.</p>
+
+        <p class="form-disclaimer">No payment required at this stage. We'll reach out within 24 hours to discuss your project.</p>
+
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© <span id="year"></span> APEX AGENCY · <a href="mailto:apexagency88@gmail.com" style="color:var(--accent)">apexagency88@gmail.com</a> · <a href="https://instagram.com/apexagency.pk" target="_blank" rel="noopener" style="color:var(--accent)">@apexagency.pk</a></span>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Theme */
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('apex-theme');
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (saved === 'dark' || (!saved && dark)) root.setAttribute('data-theme', 'dark');
+
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) { root.removeAttribute('data-theme'); localStorage.setItem('apex-theme', 'light'); }
+    else { root.setAttribute('data-theme', 'dark'); localStorage.setItem('apex-theme', 'dark'); }
+  });
+})();
+
+/* Char count */
+const msgEl = document.getElementById('message');
+const countEl = document.getElementById('charCount');
+if (msgEl && countEl) {
+  msgEl.addEventListener('input', () => { countEl.textContent = msgEl.value.length; });
+}
+
+/* ===================== EMAILJS SETUP =====================
+   1. Sign up free at https://www.emailjs.com
+   2. Add an Email Service (e.g. Gmail) connected to apexagency88@gmail.com
+   3. Create an Email Template — use the {{variable}} names below
+      (firstName, lastName, email, phone, instagram, businessName,
+       service, budget, timeline, message, source, to_email)
+   4. Copy your Public Key, Service ID, and Template ID into the
+      three constants below.
+   =========================================================== */
+const EMAILJS_PUBLIC_KEY  = "_QvD6Qn4LIew7PA25";
+const EMAILJS_SERVICE_ID  = "service_qyv00cm";
+const EMAILJS_TEMPLATE_ID = "template_9zq5ueo";
+const DESTINATION_EMAIL   = "apexagency88@gmail.com";
+
+if (window.emailjs && EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
+
+/* Form validation + submit */
+const form = document.getElementById('contactForm');
+const formCard = document.getElementById('formCard');
+const submitBtn = document.getElementById('submitBtn');
+const successState = document.getElementById('successState');
+const sendErrorEl = document.getElementById('sendError');
+
+function showError(inputId, errId, show) {
+  const inp = document.getElementById(inputId);
+  const err = document.getElementById(errId);
+  if (!inp || !err) return;
+  if (show) {
+    inp.classList.add('error');
+    err.classList.add('show');
+  } else {
+    inp.classList.remove('error');
+    err.classList.remove('show');
+  }
+}
+
+/**
+ * Validates every required field. Returns { valid, firstInvalidEl } so the
+ * caller can shake the form and scroll/focus the first problem field.
+ */
+function validate() {
+  let valid = true;
+  let firstInvalidEl = null;
+
+  function markInvalid(id) {
+    if (!firstInvalidEl) firstInvalidEl = document.getElementById(id);
+    valid = false;
+  }
+
+  const firstName = document.getElementById('firstName').value.trim();
+  showError('firstName', 'firstNameErr', !firstName);
+  if (!firstName) markInvalid('firstName');
+
+  const lastName = document.getElementById('lastName').value.trim();
+  showError('lastName', 'lastNameErr', !lastName);
+  if (!lastName) markInvalid('lastName');
+
+  const email = document.getElementById('email').value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  showError('email', 'emailErr', !emailOk);
+  if (!emailOk) markInvalid('email');
+
+  const biz = document.getElementById('businessName').value.trim();
+  showError('businessName', 'businessNameErr', !biz);
+  if (!biz) markInvalid('businessName');
+
+  const svc = document.getElementById('service').value;
+  showError('service', 'serviceErr', !svc);
+  if (!svc) markInvalid('service');
+
+  const msg = document.getElementById('message').value.trim();
+  showError('message', 'messageErr', msg.length < 20);
+  if (msg.length < 20) markInvalid('message');
+
+  return { valid, firstInvalidEl };
+}
+
+/* Clear error on input */
+['firstName','lastName','email','businessName','service','message'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', () => {
+    el.classList.remove('error');
+    const errEl = document.getElementById(id + 'Err');
+    if (errEl) errEl.classList.remove('show');
+  });
+});
+
+/**
+ * Collects every field into a single array of { field, value } objects.
+ * Also folded into a flat object (templateParams) for EmailJS.
+ */
+function collectFormDataArray() {
+  const checkedBudget = form.querySelector('input[name="budget"]:checked');
+
+  const fields = [
+    { field: "firstName",    value: document.getElementById('firstName').value.trim() },
+    { field: "lastName",     value: document.getElementById('lastName').value.trim() },
+    { field: "email",        value: document.getElementById('email').value.trim() },
+    { field: "phone",        value: document.getElementById('phone').value.trim() },
+    { field: "instagram",    value: document.getElementById('instagram').value.trim() },
+    { field: "businessName", value: document.getElementById('businessName').value.trim() },
+    { field: "service",      value: document.getElementById('service').value },
+    { field: "budget",       value: checkedBudget ? checkedBudget.value : "" },
+    { field: "timeline",     value: document.getElementById('timeline').value },
+    { field: "message",      value: document.getElementById('message').value.trim() },
+    { field: "source",       value: document.getElementById('source').value },
+  ];
+
+  return fields;
+}
+
+/* Play the shake animation on the whole form card (retriggerable) */
+function shakeFormCard() {
+  formCard.classList.remove('shake');
+  // force reflow so the animation can replay even if it just ran
+  void formCard.offsetWidth;
+  formCard.classList.add('shake');
+  formCard.addEventListener('animationend', () => {
+    formCard.classList.remove('shake');
+  }, { once: true });
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const { valid, firstInvalidEl } = validate();
+
+  if (!valid) {
+    // required fields missing → shake the form, don't submit, don't send email
+    shakeFormCard();
+    if (firstInvalidEl) {
+      firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      firstInvalidEl.focus({ preventScroll: true });
+    }
+    return;
+  }
+
+  sendErrorEl.classList.remove('show');
+  submitBtn.disabled = true;
+  submitBtn.classList.add('loading');
+
+  // Array of all form fields (field/value pairs)
+  const formDataArray = collectFormDataArray();
+
+  // Flatten the array into a plain object for the EmailJS template
+  const templateParams = formDataArray.reduce((acc, item) => {
+    acc[item.field] = item.value || "—";
+    return acc;
+  }, {});
+  templateParams.to_email = DESTINATION_EMAIL;
+
+  try {
+    if (!window.emailjs || EMAILJS_PUBLIC_KEY === "YOUR_PUBLIC_KEY") {
+      throw new Error("EmailJS is not configured yet — add your Public Key, Service ID and Template ID.");
+    }
+
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+
+    form.style.display = 'none';
+    successState.classList.add('show');
+  } catch (err) {
+    console.error('EmailJS send failed:', err);
+    sendErrorEl.classList.add('show');
+    shakeFormCard();
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('loading');
+  }
+});
+</script>
+</body>
+</html>
